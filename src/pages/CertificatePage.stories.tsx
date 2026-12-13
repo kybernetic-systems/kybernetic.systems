@@ -20,6 +20,18 @@ const meta = preview.meta({
 		},
 	},
 	args: { certificate, page: certificatePage },
+	// The test browser has no PDF viewer of its own, so each story says whether to pretend it does.
+	beforeEach: ({ parameters }) => {
+		const original = Object.getOwnPropertyDescriptor(Navigator.prototype, "pdfViewerEnabled");
+		Object.defineProperty(navigator, "pdfViewerEnabled", {
+			configurable: true,
+			get: () => parameters["pdfViewerEnabled"] !== false,
+		});
+		return () => {
+			Reflect.deleteProperty(navigator, "pdfViewerEnabled");
+			if (original) Object.defineProperty(Navigator.prototype, "pdfViewerEnabled", original);
+		};
+	},
 	// The shell renders inside the story so its links are inside the Storybook router.
 	render: (args) => (
 		<PageFrame>
@@ -46,6 +58,15 @@ export const Default = meta.story({
 			"src",
 			"/certificates/KS-2026-001.pdf#navpanes=0&view=FitH",
 		);
+	},
+});
+
+/** Chrome on Android, for one: the frame would download the PDF, so there is only the link. */
+export const WithoutPdfViewer = meta.story({
+	parameters: { pdfViewerEnabled: false },
+	play: async ({ canvas }) => {
+		await expect(canvas.queryByTitle("The certificate, KS-2026-001")).not.toBeInTheDocument();
+		await expect(canvas.getByRole("link", { name: /Open the PDF/u })).toBeVisible();
 	},
 });
 

@@ -10,6 +10,7 @@ import { Text } from "#/components/primitives/Text/Text";
 import { Time } from "#/components/primitives/Time/Time";
 import { certificatePdfPath } from "#/content/api";
 import type { Certificate, CertificatePage as CertificatePageContent } from "#/content/api";
+import { useInlinePdf } from "#/lib/inline-pdf";
 
 export type CertificatePageProps = {
 	certificate: Certificate;
@@ -36,11 +37,12 @@ function Detail({ label, children }: { label: string; children: ReactNode }) {
 }
 
 /**
- * The page a certificate's QR code opens: what the certificate says, in words, and the certificate
- * itself in the browser's own PDF viewer, or on a phone, a link to it.
+ * The page a certificate's QR code opens: what the certificate says, in words, a link to the PDF,
+ * and the PDF itself in the browser's own viewer where there is one and room to show it.
  */
 export function CertificatePage({ certificate, page }: CertificatePageProps) {
 	const pdf = certificatePdfPath(certificate.number);
+	const showFrame = useInlinePdf();
 	const date = <Time date={certificate.awardedAt} format="day-first" />;
 	return (
 		<Section spacing="md">
@@ -65,16 +67,17 @@ export function CertificatePage({ certificate, page }: CertificatePageProps) {
 				 * No `sandbox`: Chrome shows a broken-page icon instead of its PDF viewer in a sandboxed
 				 * frame. The frame only ever shows a PDF this site serves. `navpanes=0` and `view=FitH`
 				 * hide the viewer's page sidebar and fit the certificate to the width; the height leaves
-				 * room for the viewer's toolbar above an A4 landscape page. Phones get the link above
-				 * instead: many show no PDF inside a page, and those that do would show it a few
-				 * hundred pixels tall.
+				 * room for the viewer's toolbar above an A4 landscape page. See `useInlinePdf` for when
+				 * the link above has to do instead.
 				 */}
-				{/* oxlint-disable-next-line react/iframe-missing-sandbox */}
-				<iframe
-					src={`${pdf}#navpanes=0&view=FitH`}
-					title={`${page.frameTitle}, ${certificate.number}`}
-					className="hidden aspect-[297/232] w-full border border-rule bg-surface sm:block"
-				/>
+				{showFrame && (
+					// oxlint-disable-next-line react/iframe-missing-sandbox
+					<iframe
+						src={`${pdf}#navpanes=0&view=FitH`}
+						title={`${page.frameTitle}, ${certificate.number}`}
+						className="block aspect-[297/232] w-full border border-rule bg-surface"
+					/>
+				)}
 			</Container>
 		</Section>
 	);
