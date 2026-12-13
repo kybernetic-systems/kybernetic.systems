@@ -37,7 +37,14 @@ export const Closed = meta.story({
 	args: { role: closedRole },
 	play: async ({ canvas, canvasElement }) => {
 		await expectWellFormedPage(canvasElement);
-		await expect(canvas.getByText(/This role is closed/u)).toBeVisible();
+		await expect(
+			canvas.getByText(careersPage.rolePage.closedNotice, { exact: false }),
+		).toBeVisible();
+		await expect(
+			canvas.getByRole("link", { name: careersPage.rolePage.closedLinkLabel }),
+		).toHaveAttribute("href", "/careers");
+		// The steps the role was posted with, not whatever the Careers singleton says today.
+		await expect(canvas.getByRole("region", { name: "How We Hire" })).toBeInTheDocument();
 		await expect(
 			canvas.queryByRole("link", { name: /Register interest/u }),
 		).not.toBeInTheDocument();

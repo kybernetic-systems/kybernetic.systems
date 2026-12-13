@@ -51,8 +51,9 @@ describe("posts", () => {
 });
 
 describe("roles", () => {
-	it("lists roles in order", () => {
-		expect(getRoles().map((role) => role.slug)).toEqual(["internship"]);
+	it("leaves a closed role off the list, but keeps its page", () => {
+		expect(getRoles().map((role) => role.slug)).not.toContain("internship");
+		expect(getRole("internship")?.status).toBe("closed");
 	});
 
 	it("finds a role with its sections", () => {

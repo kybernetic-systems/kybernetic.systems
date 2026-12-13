@@ -18,6 +18,7 @@ import {
 	getRole,
 	getRoles,
 	getSite,
+	toRoleSummary,
 } from "./api";
 import type { Post, PostSummary, ProductWithPicture, Role, RoleSummary } from "./api";
 import { markdownToHast } from "./markdown";
@@ -107,9 +108,11 @@ export const longTitlePost: PostSummary = {
 	tag: "Organizational cybernetics",
 };
 
-export const roles: RoleSummary[] = getRoles();
-export const role: Role = required(getRole("internship"), "internship");
-export const roleSummary: RoleSummary = required(roles[0], "first role");
+/** The internship as it was while open, so stories and tests have an open role to show. */
+export const role: Role = { ...required(getRole("internship"), "internship"), status: "open" };
+export const roleSummary: RoleSummary = toRoleSummary(role);
+/** The real list, or the open internship while nothing is open. */
+export const roles: RoleSummary[] = getRoles().length > 0 ? getRoles() : [roleSummary];
 export const openRole: RoleSummary = { ...roleSummary, status: "open" };
 export const closedRole: Role = { ...role, status: "closed", copyStatus: "final" };
 

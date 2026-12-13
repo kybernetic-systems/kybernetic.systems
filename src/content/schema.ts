@@ -83,6 +83,13 @@ const eyebrowTitleLead = z.strictObject({
 
 const titledItem = z.strictObject({ title: z.string(), body: z.string() });
 
+/** The steps from writing to us to an answer, as the Careers singleton or a role states them. */
+const hiringProcess = z.strictObject({
+	eyebrow: z.string(),
+	lead: z.string(),
+	steps: z.array(titledItem),
+});
+
 /* Collections ---------------------------------------------------------------------------------- */
 
 export const postSchema = z.strictObject({
@@ -125,6 +132,11 @@ export const roleSchema = z.strictObject({
 	applySubject: z.string().optional(),
 	postedAt: date.optional(),
 	validThrough: date.optional(),
+	/**
+	 * The hiring steps as they stood when the role closed. A closed page is a record, and the
+	 * Careers singleton's steps change with the process, so a role that closes keeps its own copy.
+	 */
+	hiring: hiringProcess.optional(),
 	copyStatus,
 	content: z.string(),
 });
@@ -205,7 +217,6 @@ export const siteSchema = z.strictObject({
 	mailto: z.strictObject({
 		notify: z.strictObject({ subject: z.string(), body: z.string() }),
 		contact: z.strictObject({ subject: z.string().optional() }),
-		openApplication: z.strictObject({ subject: z.string(), body: z.string() }),
 		role: z.strictObject({ body: z.string() }),
 	}),
 });
@@ -302,17 +313,18 @@ export const careersPageSchema = z.strictObject({
 		readLabel: z.string(),
 		emptyMessage: z.string(),
 	}),
-	hiring: z.strictObject({ eyebrow: z.string(), lead: z.string(), steps: z.array(titledItem) }),
+	/** Shown on each open role's page. */
+	hiring: hiringProcess,
 	/** Pay, time off and security: the things a job here comes with, rather than how we hire. */
 	commitments: z.strictObject({ eyebrow: z.string(), body: z.string() }),
 	honesty: z.strictObject({ eyebrow: z.string(), body: z.string() }),
-	openApplication: z.strictObject({ title: z.string(), body: z.string(), ctaLabel: z.string() }),
 	rolePage: z.strictObject({
 		backLabel: z.string(),
 		applyTitle: z.string(),
 		applyBody: z.string(),
 		applyCtaLabel: z.string(),
 		closedNotice: z.string(),
+		closedLinkLabel: z.string(),
 		contentsLabel: z.string(),
 	}),
 });

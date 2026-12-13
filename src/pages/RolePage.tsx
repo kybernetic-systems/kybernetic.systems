@@ -1,18 +1,43 @@
 import { Prose } from "#/components/content/Prose/Prose";
 import { TableOfContents } from "#/components/content/TableOfContents/TableOfContents";
 import { Container } from "#/components/layout/Container/Container";
+import { Section } from "#/components/layout/Section/Section";
+import { Split } from "#/components/layout/Split/Split";
 import { ApplyPanel } from "#/components/patterns/ApplyPanel/ApplyPanel";
+import { NumberedList } from "#/components/patterns/NumberedList/NumberedList";
 import { RoleHeader } from "#/components/patterns/RoleHeader/RoleHeader";
 import { ContentStatusBadge } from "#/components/primitives/ContentStatusBadge/ContentStatusBadge";
+import { Eyebrow } from "#/components/primitives/Eyebrow/Eyebrow";
 import { Link } from "#/components/primitives/Link/Link";
+import { Text } from "#/components/primitives/Text/Text";
 import type { CareersPage, Role, Site } from "#/content/api";
-import { HiringSteps } from "#/pages/CareersPage";
 
 export type RolePageProps = {
 	role: Role;
 	page: Pick<CareersPage, "roles" | "rolePage" | "hiring">;
 	site: Pick<Site, "email" | "mailto">;
 };
+
+function HiringSteps({ hiring, id }: { hiring: CareersPage["hiring"]; id: string }) {
+	return (
+		<Section tone="ink" spacing="md" labelledBy={id}>
+			<Container>
+				<Split
+					aside={
+						<Eyebrow as="h2" id={id}>
+							{hiring.eyebrow}
+						</Eyebrow>
+					}
+				>
+					<Text size="body-lg" tone="body" className="mb-12 max-w-[36em] md:mb-14">
+						{hiring.lead}
+					</Text>
+					<NumberedList items={hiring.steps} layout="rows" />
+				</Split>
+			</Container>
+		</Section>
+	);
+}
 
 export function RolePage({ role, page, site }: RolePageProps) {
 	const closed = role.status === "closed";
@@ -32,7 +57,8 @@ export function RolePage({ role, page, site }: RolePageProps) {
 						role="note"
 						className="mt-8 mb-0 max-w-[40em] border-l-2 border-decor pl-5 font-serif text-body-lg text-fg"
 					>
-						{page.rolePage.closedNotice} <Link href="/careers">Open roles</Link>
+						{page.rolePage.closedNotice}{" "}
+						<Link href="/careers">{page.rolePage.closedLinkLabel}</Link>
 					</p>
 				)}
 				<div className="mt-12 grid gap-12 md:mt-16 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-20">
@@ -60,7 +86,8 @@ export function RolePage({ role, page, site }: RolePageProps) {
 					)}
 				</div>
 			</Container>
-			<HiringSteps hiring={page.hiring} id="hiring" />
+			{/* A closed role keeps the steps it was posted with; see `hiring` in the role schema. */}
+			<HiringSteps hiring={role.hiring ?? page.hiring} id="hiring" />
 		</>
 	);
 }

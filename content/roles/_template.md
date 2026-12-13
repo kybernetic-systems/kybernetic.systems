@@ -11,7 +11,8 @@ title: Role title
 #                   now, so use this when the role is real but dated, and put the date in `timing`.
 #   rolling       — listed, and marked up. For a role that never closes, where you would take the
 #                   right person whenever they turn up. Leave `validThrough` unset.
-#   closed        — hidden from the list; the page stays up with a "closed" notice
+#   closed        — hidden from the list and from search; the page stays up with a "closed"
+#                   notice. Set `hiring` below as you close it.
 status: opening-soon
 timing: Q1 2027
 # One short paragraph, shown in the Careers list.
@@ -34,6 +35,17 @@ tags: [Full-time, Area of work, Something distinctive]
 # postedAt: 2026-11-01            # when the role opened (YYYY-MM-DD); required for markup
 # validThrough: 2027-03-31        # last day applications are accepted; omit if the role never closes
 # copyStatus: placeholder         # use while the description is still a draft
+# The hiring steps as they stood when the role closed: copy `[hiring]` from
+# singletons/careers.toml, so later changes to the process leave this page as it was posted. An
+# open role shows the Careers steps and needs none.
+# hiring:
+#   eyebrow: How We Hire
+#   lead: >-
+#     One line on the whole process.
+#   steps:
+#     - title: A step
+#       body: >-
+#         What happens at it.
 ---
 
 ## About the role

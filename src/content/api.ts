@@ -91,19 +91,17 @@ const byOrder = (a: { order?: number | undefined; title: string }, b: typeof a) 
 	(a.order ?? Number.POSITIVE_INFINITY) - (b.order ?? Number.POSITIVE_INFINITY) ||
 	a.title.localeCompare(b.title);
 
+/** The part of a role the Careers list shows. */
+export function toRoleSummary({ slug, title, status, timing, summary, tags }: Role): RoleSummary {
+	return { slug, title, status, timing, summary, tags };
+}
+
 /** Roles shown on the Careers page. Closed roles are left out. */
 export function getRoles(): RoleSummary[] {
 	return allRoles
 		.filter((role) => role.status !== "closed")
 		.toSorted(byOrder)
-		.map(({ slug, title, status, timing, summary, tags }) => ({
-			slug,
-			title,
-			status,
-			timing,
-			summary,
-			tags,
-		}));
+		.map(toRoleSummary);
 }
 
 /** Any role, including closed ones, whose pages stay up. */

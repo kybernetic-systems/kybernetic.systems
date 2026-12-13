@@ -1,6 +1,6 @@
 import { expect } from "storybook/test";
 
-import { careersPage, site } from "#/content/fixtures";
+import { site } from "#/content/fixtures";
 import { mailto } from "#/lib/mailto";
 import preview from "#storybook/preview";
 
@@ -11,11 +11,12 @@ const meta = preview.meta({
 	component: CalloutPanel,
 	tags: ["autodocs"],
 	args: {
-		title: careersPage.openApplication.title,
-		body: careersPage.openApplication.body,
+		// No page uses the panel at the moment; this is the open-application call the Careers page had.
+		title: "Nothing here fits you?",
+		body: "Send the same three things and say what you are hoping to do here. Open applications are read by a person.",
 		action: {
-			label: careersPage.openApplication.ctaLabel,
-			href: mailto({ to: site.email, subject: site.mailto.openApplication.subject }),
+			label: "Write to us",
+			href: mailto({ to: site.email, subject: "Open application" }),
 		},
 	},
 });

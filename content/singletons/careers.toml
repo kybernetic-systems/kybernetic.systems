@@ -1,6 +1,6 @@
 [seo]
 title = "Careers"
-description = "Roles at Kybernetic Systems, how we hire, and what a job here pays and includes."
+description = "Roles at Kybernetic Systems, and what a job here pays and includes."
 
 [intro]
 eyebrow = "Careers"
@@ -13,7 +13,7 @@ teaching, whatever their experience."""
 eyebrow = "Roles"
 location = "Mumbai · in person"
 readLabel = "Read the role"
-emptyMessage = "No roles are open right now. Open applications are always read."
+emptyMessage = "Applications are closed while we build a better way to apply."
 
 [hiring]
 eyebrow = "How We Hire"
@@ -86,13 +86,6 @@ and a say here means a decision can come out the other way.
 We work in short cycles, and would rather be corrected early than be right too late. This is the
 right year to join if you have wanted to watch a company get built from the ground up."""
 
-[openApplication]
-title = "Nothing here fits you?"
-body = """
-Send the same three things and say what you are hoping to do here. Open applications are read by \
-a person."""
-ctaLabel = "Write to us"
-
 [rolePage]
 backLabel = "All roles"
 applyTitle = "Interested?"
@@ -100,5 +93,6 @@ applyBody = """
 Send us a phone number, the times you are free for a ten minute call, and your answer to one \
 question. The email opens with the three prompts; that is the whole application."""
 applyCtaLabel = "Register interest"
-closedNotice = "This role is closed. It stays here for reference; see the open roles instead."
+closedNotice = "Applications for this role are closed. It is shown here as it was posted."
+closedLinkLabel = "Back to Careers"
 contentsLabel = "On this page"

@@ -2,44 +2,19 @@ import { Prose } from "#/components/content/Prose/Prose";
 import { Container } from "#/components/layout/Container/Container";
 import { Section } from "#/components/layout/Section/Section";
 import { Split } from "#/components/layout/Split/Split";
-import { CalloutPanel } from "#/components/patterns/CalloutPanel/CalloutPanel";
-import { NumberedList } from "#/components/patterns/NumberedList/NumberedList";
 import { PageIntro } from "#/components/patterns/PageIntro/PageIntro";
 import { RoleListItem } from "#/components/patterns/RoleListItem/RoleListItem";
 import { Eyebrow } from "#/components/primitives/Eyebrow/Eyebrow";
 import { Meta } from "#/components/primitives/Meta/Meta";
 import { Text } from "#/components/primitives/Text/Text";
-import type { CareersPage as CareersPageContent, RoleSummary, Site } from "#/content/api";
-import { mailto } from "#/lib/mailto";
+import type { CareersPage as CareersPageContent, RoleSummary } from "#/content/api";
 
 export type CareersPageProps = {
 	page: CareersPageContent;
 	roles: RoleSummary[];
-	site: Pick<Site, "email" | "mailto">;
 };
 
-export function HiringSteps({ hiring, id }: { hiring: CareersPageContent["hiring"]; id: string }) {
-	return (
-		<Section tone="ink" spacing="md" labelledBy={id}>
-			<Container>
-				<Split
-					aside={
-						<Eyebrow as="h2" id={id}>
-							{hiring.eyebrow}
-						</Eyebrow>
-					}
-				>
-					<Text size="body-lg" tone="body" className="mb-12 max-w-[36em] md:mb-14">
-						{hiring.lead}
-					</Text>
-					<NumberedList items={hiring.steps} layout="rows" />
-				</Split>
-			</Container>
-		</Section>
-	);
-}
-
-export function CareersPage({ page, roles, site }: CareersPageProps) {
+export function CareersPage({ page, roles }: CareersPageProps) {
 	return (
 		<>
 			<PageIntro eyebrow={page.intro.eyebrow} title={page.intro.title} lead={page.intro.lead} />
@@ -81,7 +56,6 @@ export function CareersPage({ page, roles, site }: CareersPageProps) {
 					</Split>
 				</Container>
 			</Section>
-			<HiringSteps hiring={page.hiring} id="hiring" />
 			<Section spacing="md" labelledBy="honesty">
 				<Container>
 					<Split
@@ -93,22 +67,6 @@ export function CareersPage({ page, roles, site }: CareersPageProps) {
 					>
 						<Prose content={page.honesty.body} className="max-w-measure-lg" />
 					</Split>
-				</Container>
-			</Section>
-			<Section spacing="none" className="pb-section">
-				<Container>
-					<CalloutPanel
-						title={page.openApplication.title}
-						body={page.openApplication.body}
-						action={{
-							label: page.openApplication.ctaLabel,
-							href: mailto({
-								to: site.email,
-								subject: site.mailto.openApplication.subject,
-								body: site.mailto.openApplication.body,
-							}),
-						}}
-					/>
 				</Container>
 			</Section>
 		</>

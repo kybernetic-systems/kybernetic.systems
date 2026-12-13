@@ -59,8 +59,11 @@ these sections, and the build prints a warning (not an error) when one is missin
 What you'll do · What we're looking for · Nice to have · How we work · Compensation & benefits · How
 to apply.
 
-To close a role, set `status: closed`. It disappears from the Careers list; its page stays up with
-a notice so old links still work.
+To close a role, set `status: closed`. It disappears from the Careers list and loses its job search
+markup; its page stays up, with a notice and out of search results and the sitemap, so old links
+still work. Copy the `[hiring]` steps from `singletons/careers.toml` into the role's `hiring` field
+as you close it: the page then keeps the process it was posted with, however the Careers steps
+change later.
 
 ## Legal documents
 

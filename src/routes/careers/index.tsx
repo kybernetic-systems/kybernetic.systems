@@ -19,6 +19,6 @@ export const Route = createFileRoute("/careers/")({
 });
 
 function CareersRoute() {
-	const { page, roles, site } = Route.useLoaderData();
-	return <CareersPage page={page} roles={roles} site={site} />;
+	const { page, roles } = Route.useLoaderData();
+	return <CareersPage page={page} roles={roles} />;
 }

@@ -1,6 +1,6 @@
 import { expect } from "storybook/test";
 
-import { careersPage, roles, site } from "#/content/fixtures";
+import { careersPage, roles } from "#/content/fixtures";
 import { expectWellFormedPage } from "#/stories/page-checks";
 import { PageFrame } from "#/stories/PageFrame";
 import preview from "#storybook/preview";
@@ -11,7 +11,7 @@ const meta = preview.meta({
 	title: "Pages/Careers",
 	component: CareersPage,
 	parameters: { layout: "fullscreen", tanstack: { router: { route: { path: "/careers" } } } },
-	args: { page: careersPage, roles, site },
+	args: { page: careersPage, roles },
 	// The shell renders inside the story so its links are inside the Storybook router.
 	render: (args) => (
 		<PageFrame>

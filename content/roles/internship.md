@@ -1,6 +1,6 @@
 ---
 title: Internship
-status: open
+status: closed
 timing: Start any time
 summary: >-
   We still teach people to build software. Three to six months in Mumbai, paid, on work that
@@ -12,6 +12,40 @@ compensation: ₹20,000 per month
 baseSalary: { currency: INR, value: 20000, unit: MONTH }
 postedAt: 2026-11-06
 order: 1
+# The hiring steps as they stood when the role closed, so a later process leaves this record alone.
+hiring:
+  eyebrow: How We Hire
+  lead: >-
+    Five steps: two minutes, ten minutes, an hour, a day in our office, and then an answer. The day
+    is paid.
+  steps:
+    - title: Two minutes, by email
+      body: >-
+        A phone number, the times you are free to talk, and one question answered in a few
+        sentences: what do you want to learn on the job? We read them in the order they arrive and
+        keep going until we have found the person, so we will write to everybody once the role is
+        filled.
+    - title: Ten minutes on the phone
+      body: >-
+        A call at a time you chose. Long enough to hear how you think about something you care
+        about, short enough that we can call everybody we ought to. If it goes well, we ask for an
+        hour next.
+    - title: An hour, on video
+      body: >-
+        Half talking and half working: we give you something small, watch how you go at it, and help
+        when you get stuck. Getting stuck is expected — it is most of what we are there to see.
+        Everybody who reaches this call hears back with our reasons, either way.
+    - title: A day in the office, paid
+      body: >-
+        A full day alongside us on a problem we have set — hard enough to be interesting, and long
+        enough to see how we actually work together, which is the whole reason for the day. We tell
+        you the hours beforehand, and everybody who spends the day with us receives ₹1,000 with our
+        thanks. It is a small sum against a day of somebody's time, and we are glad to give it.
+    - title: Two working days, in writing
+      body: >-
+        We decide within two working days of your visit. A yes comes as an offer letter, with the
+        pay, the hours and the date you would start all written down, and you are welcome to take
+        your time over it. A no comes with our reasons.
 ---
 
 ## About the role

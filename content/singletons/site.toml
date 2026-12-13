@@ -64,17 +64,6 @@ contact = {}
 subject = "Notify me about new Kybernetic products"
 body = "Please email me when there is something new from Kybernetic Systems."
 
-[mailto.openApplication]
-subject = "Open application"
-body = """
-A phone number to reach me on:
-
-Days and times I am free for a ten minute call:
-
-What I want to learn on the job:
-
-The kind of work I am hoping to do here:"""
-
 [mailto.role]
 body = """
 A phone number to reach me on:
