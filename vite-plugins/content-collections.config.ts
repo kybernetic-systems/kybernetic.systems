@@ -20,6 +20,9 @@ import {
 	aboutSchema,
 	blogPageSchema,
 	careersPageSchema,
+	certificateNumber,
+	certificatePageSchema,
+	certificateSchema,
 	contactPageSchema,
 	homeSchema,
 	legalSchema,
@@ -276,6 +279,32 @@ const contactPage = defineSingleton({
 	},
 });
 
+const certificates = defineCollection({
+	name: "certificates",
+	directory: "../content/certificates",
+	include: "*.yaml",
+	parser: "yaml",
+	schema: certificateSchema,
+	transform: ({ _meta, ...certificate }) => {
+		// The file name is the number printed on the paper, so it cannot drift from it.
+		if (!certificateNumber.test(_meta.path)) {
+			throw new Error(
+				`content/certificates/${_meta.filePath}: name the file after the certificate number, e.g. KS-2026-001.yaml`,
+			);
+		}
+		return { ...certificate, number: _meta.path };
+	},
+});
+
+const certificatePage = defineSingleton({
+	name: "certificatePage",
+	filePath: "../content/singletons/certificate.toml",
+	parser: toml,
+	schema: certificatePageSchema,
+	transform: ({ _meta, ...document }, context) =>
+		interpolateDocument(certificatePageSchema, document, siteTokens(context)),
+});
+
 export default defineConfig({
 	content: [
 		site,
@@ -291,5 +320,7 @@ export default defineConfig({
 		products,
 		people,
 		legal,
+		certificates,
+		certificatePage,
 	],
 });

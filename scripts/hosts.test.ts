@@ -258,6 +258,33 @@ describe("headersFile", () => {
 		expect(headers).toContain("/og/default.png\n  Cache-Control: public, max-age=86400");
 	});
 
+	describe("a PDF a certificate page shows in a frame", () => {
+		const withPdf = headersFile(["index.html", "certificates/KS-2026-001.pdf"]);
+		const rule = withPdf.slice(withPdf.indexOf("/certificates/KS-2026-001.pdf"));
+
+		it("swaps the site-wide framing ban for same-origin, after the rule it undoes", () => {
+			expect(withPdf.indexOf("/*")).toBeLessThan(withPdf.indexOf("/certificates/"));
+			expect(rule).toContain("  ! X-Frame-Options\n");
+			expect(rule).toContain("  ! Content-Security-Policy\n");
+			expect(rule).toContain("  X-Frame-Options: SAMEORIGIN");
+			expect(rule).toContain("frame-ancestors 'self'");
+			expect(rule).not.toContain("frame-ancestors 'none'");
+		});
+
+		it("keeps the rest of the policy", () => {
+			expect(rule).toContain("object-src 'none'");
+			expect(rule).toContain("default-src 'self'");
+		});
+
+		it("keeps it out of search", () => {
+			expect(rule).toContain("X-Robots-Tag: noindex");
+		});
+
+		it("leaves a site without PDFs with no such rule", () => {
+			expect(headers).not.toContain("SAMEORIGIN");
+		});
+	});
+
 	it("leaves pages on Cloudflare's revalidating default", () => {
 		expect(headers).not.toContain("/index.html");
 		// Cache-Control set twice for one path would be joined with a comma, so the catch-all

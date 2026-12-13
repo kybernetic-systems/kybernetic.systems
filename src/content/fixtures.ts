@@ -7,6 +7,8 @@ import {
 	getAboutPage,
 	getBlogPage,
 	getCareersPage,
+	getCertificate,
+	getCertificatePage,
 	getContactPage,
 	getHomePage,
 	getLegal,
@@ -47,6 +49,8 @@ export const mangrovePage = getMangrovePage();
 export const blogPage = getBlogPage();
 export const careersPage = getCareersPage();
 export const contactPage = getContactPage();
+export const certificatePage = getCertificatePage();
+export const certificate = required(getCertificate("KS-2026-001"), "KS-2026-001");
 
 /*
  * Posts are invented rather than read from `content/posts`, which is empty until the first real

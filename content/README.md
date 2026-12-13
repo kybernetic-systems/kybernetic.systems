@@ -1,27 +1,29 @@
 # Editing the website's content
 
-Everything visitors read on kybernetic.systems lives in this folder as Markdown (`.md`) and TOML
-(`.toml`) files. Edit a file, save, and the page updates in `vp dev` ([http://localhost:3000](http://localhost:3000)). If a
+Everything visitors read on kybernetic.systems lives in this folder as Markdown (`.md`), TOML
+(`.toml`) and YAML (`.yaml`) files. Edit a file, save, and the page updates in `vp dev` ([http://localhost:3000](http://localhost:3000)). If a
 file has a mistake, the terminal names the file and the field and says what's wrong.
 
 ## Where things are
 
-| Folder or file             | What it controls                                             | Page                   |
-| -------------------------- | ------------------------------------------------------------ | ---------------------- |
-| `singletons/site.toml`     | Company name, CIN, address, phone, email, navigation, footer | Every page             |
-| `singletons/home.toml`     | Home page copy                                               | `/`                    |
-| `singletons/about.toml`    | About page copy                                              | `/about`               |
-| `singletons/products.toml` | Products page copy                                           | `/products`            |
-| `singletons/blog.toml`     | Blog index copy                                              | `/blog`                |
-| `singletons/careers.toml`  | Careers page copy, hiring steps, role page labels            | `/careers`             |
-| `singletons/contact.toml`  | Contact page copy                                            | `/contact`             |
-| `singletons/mangrove.toml` | Mangrove product site copy                                   | the Mangrove subdomain |
-| `posts/*.md`               | Blog posts                                                   | `/blog/<file name>`    |
-| `roles/*.md`               | Job roles: the Careers list row and the role's own page      | `/careers/<file name>` |
-| `products/*.md`            | Products                                                     | `/products`            |
-| `people/*.md`              | People, with portrait and bio                                | `/about`               |
-| `legal/privacy.md`         | Privacy Policy                                               | `/privacy`             |
-| `legal/terms.md`           | Terms of Use                                                 | `/terms`               |
+| Folder or file                | What it controls                                             | Page                        |
+| ----------------------------- | ------------------------------------------------------------ | --------------------------- |
+| `singletons/site.toml`        | Company name, CIN, address, phone, email, navigation, footer | Every page                  |
+| `singletons/home.toml`        | Home page copy                                               | `/`                         |
+| `singletons/about.toml`       | About page copy                                              | `/about`                    |
+| `singletons/products.toml`    | Products page copy                                           | `/products`                 |
+| `singletons/blog.toml`        | Blog index copy                                              | `/blog`                     |
+| `singletons/careers.toml`     | Careers page copy, hiring steps, role page labels            | `/careers`                  |
+| `singletons/contact.toml`     | Contact page copy                                            | `/contact`                  |
+| `singletons/mangrove.toml`    | Mangrove product site copy                                   | the Mangrove subdomain      |
+| `singletons/certificate.toml` | Words shared by every certificate page                       | `/certificates/<number>`    |
+| `posts/*.md`                  | Blog posts                                                   | `/blog/<file name>`         |
+| `roles/*.md`                  | Job roles: the Careers list row and the role's own page      | `/careers/<file name>`      |
+| `products/*.md`               | Products                                                     | `/products`                 |
+| `people/*.md`                 | People, with portrait and bio                                | `/about`                    |
+| `legal/privacy.md`            | Privacy Policy                                               | `/privacy`                  |
+| `legal/terms.md`              | Terms of Use                                                 | `/terms`                    |
+| `certificates/*.yaml`         | Certificates we awarded, one per file                        | `/certificates/<file name>` |
 
 The file name of a post or role becomes its web address, so renaming the file changes the URL.
 
@@ -64,6 +66,25 @@ markup; its page stays up, with a notice and out of search results and the sitem
 still work. Copy the `[hiring]` steps from `singletons/careers.toml` into the role's `hiring` field
 as you close it: the page then keeps the process it was posted with, however the Careers steps
 change later.
+
+## Adding a certificate
+
+Every certificate we award gets a page at the address printed on it, which its QR code opens. For
+certificate `KS-2026-004`:
+
+1. Put the PDF at `public/certificates/KS-2026-004.pdf`.
+2. Create `certificates/KS-2026-004.yaml`:
+
+```yaml
+recipient: Their name, as printed
+title: Certificate of Achievement
+award: What it was awarded for
+awardedAt: 2026-12-12 # YYYY-MM-DD
+```
+
+The file name must be the certificate number; the build stops if it isn't, and a test fails if the
+PDF is missing. Certificate pages and their PDFs are kept out of search results and the sitemap:
+they are there for whoever holds the paper.
 
 ## Legal documents
 

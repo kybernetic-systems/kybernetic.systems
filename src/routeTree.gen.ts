@@ -21,6 +21,7 @@ import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as BlogRssDotxmlRouteImport } from './routes/blog/rss[.]xml'
 import { Route as CareersIndexRouteImport } from './routes/careers/index'
 import { Route as CareersSlugRouteImport } from './routes/careers/$slug'
+import { Route as CertificatesNumberRouteImport } from './routes/certificates/$number'
 import { Route as MangroveIndexRouteImport } from './routes/mangrove/index'
 import { Route as Mangrove404RouteImport } from './routes/mangrove/404'
 
@@ -84,6 +85,11 @@ const CareersSlugRoute = CareersSlugRouteImport.update({
   path: '/careers/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CertificatesNumberRoute = CertificatesNumberRouteImport.update({
+  id: '/certificates/$number',
+  path: '/certificates/$number',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MangroveIndexRoute = MangroveIndexRouteImport.update({
   id: '/mangrove/',
   path: '/mangrove/',
@@ -106,6 +112,7 @@ export interface FileRoutesByFullPath {
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/rss.xml': typeof BlogRssDotxmlRoute
   '/careers/$slug': typeof CareersSlugRoute
+  '/certificates/$number': typeof CertificatesNumberRoute
   '/mangrove/404': typeof Mangrove404Route
   '/blog/': typeof BlogIndexRoute
   '/careers/': typeof CareersIndexRoute
@@ -122,6 +129,7 @@ export interface FileRoutesByTo {
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/rss.xml': typeof BlogRssDotxmlRoute
   '/careers/$slug': typeof CareersSlugRoute
+  '/certificates/$number': typeof CertificatesNumberRoute
   '/mangrove/404': typeof Mangrove404Route
   '/blog': typeof BlogIndexRoute
   '/careers': typeof CareersIndexRoute
@@ -139,6 +147,7 @@ export interface FileRoutesById {
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/rss.xml': typeof BlogRssDotxmlRoute
   '/careers/$slug': typeof CareersSlugRoute
+  '/certificates/$number': typeof CertificatesNumberRoute
   '/mangrove/404': typeof Mangrove404Route
   '/blog/': typeof BlogIndexRoute
   '/careers/': typeof CareersIndexRoute
@@ -157,6 +166,7 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/blog/rss.xml'
     | '/careers/$slug'
+    | '/certificates/$number'
     | '/mangrove/404'
     | '/blog/'
     | '/careers/'
@@ -173,6 +183,7 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/blog/rss.xml'
     | '/careers/$slug'
+    | '/certificates/$number'
     | '/mangrove/404'
     | '/blog'
     | '/careers'
@@ -189,6 +200,7 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/blog/rss.xml'
     | '/careers/$slug'
+    | '/certificates/$number'
     | '/mangrove/404'
     | '/blog/'
     | '/careers/'
@@ -206,6 +218,7 @@ export interface RootRouteChildren {
   BlogSlugRoute: typeof BlogSlugRoute
   BlogRssDotxmlRoute: typeof BlogRssDotxmlRoute
   CareersSlugRoute: typeof CareersSlugRoute
+  CertificatesNumberRoute: typeof CertificatesNumberRoute
   Mangrove404Route: typeof Mangrove404Route
   BlogIndexRoute: typeof BlogIndexRoute
   CareersIndexRoute: typeof CareersIndexRoute
@@ -298,6 +311,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CareersSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/certificates/$number': {
+      id: '/certificates/$number'
+      path: '/certificates/$number'
+      fullPath: '/certificates/$number'
+      preLoaderRoute: typeof CertificatesNumberRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/mangrove/': {
       id: '/mangrove/'
       path: '/mangrove'
@@ -326,6 +346,7 @@ const rootRouteChildren: RootRouteChildren = {
   BlogSlugRoute: BlogSlugRoute,
   BlogRssDotxmlRoute: BlogRssDotxmlRoute,
   CareersSlugRoute: CareersSlugRoute,
+  CertificatesNumberRoute: CertificatesNumberRoute,
   Mangrove404Route: Mangrove404Route,
   BlogIndexRoute: BlogIndexRoute,
   CareersIndexRoute: CareersIndexRoute,

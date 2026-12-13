@@ -174,6 +174,22 @@ export const personSchema = z.strictObject({
 	content: z.string(),
 });
 
+/**
+ * A certificate we awarded, published so whoever holds the paper can check it. The file name is the
+ * number printed on it, and the PDF of the same name in `public/certificates/` is the certificate.
+ */
+export const certificateSchema = z.strictObject({
+	recipient: z.string(),
+	/** The kind of certificate, as printed at the top: "Certificate of Achievement". */
+	title: z.string(),
+	/** What it was awarded for. */
+	award: z.string(),
+	awardedAt: date,
+});
+
+/** Certificate numbers as they are printed, e.g. `KS-2026-001`. */
+export const certificateNumber = /^KS-\d{4}-\d{3}$/u;
+
 export const legalSchema = z.strictObject({
 	title: z.string(),
 	version: z.string(),
@@ -345,4 +361,18 @@ export const contactPageSchema = z.strictObject({
 		ctaLabel: z.string(),
 		privacyNote: z.string(),
 	}),
+});
+
+/** The words around every certificate page. `{recipient}` and `{date}` are filled per certificate. */
+export const certificatePageSchema = z.strictObject({
+	eyebrow: z.string(),
+	labels: z.strictObject({
+		number: z.string(),
+		recipient: z.string(),
+		award: z.string(),
+		awardedAt: z.string(),
+	}),
+	originalNotice: z.string(),
+	frameTitle: z.string(),
+	openLabel: z.string(),
 });

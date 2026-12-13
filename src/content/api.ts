@@ -7,18 +7,28 @@ import {
 	about,
 	allLegals,
 	allPeople,
+	allCertificates,
 	allPosts,
 	allProducts,
 	allRoles,
 	blogPage,
 	careersPage,
+	certificatePage,
 	contactPage,
 	home,
 	mangrove,
 	productsPage,
 	site,
 } from "#content-collections";
-import type { Legal, Person, Post, Product, Role } from "#content-collections";
+import type {
+	Certificate,
+	CertificatePage,
+	Legal,
+	Person,
+	Post,
+	Product,
+	Role,
+} from "#content-collections";
 
 import { portraitPicture, productPicture } from "./images";
 
@@ -26,6 +36,8 @@ export type {
 	About,
 	BlogPage,
 	CareersPage,
+	Certificate,
+	CertificatePage,
 	ContactPage,
 	Home,
 	Legal,
@@ -148,4 +160,22 @@ export function getLegal(slug: "privacy" | "terms"): Legal {
 		throw new Error(`Missing content/legal/${slug}.md`);
 	}
 	return document;
+}
+
+/** A certificate by the number printed on it, or `undefined` for a number we never issued. */
+export function getCertificate(number: string): Certificate | undefined {
+	return allCertificates.find((certificate) => certificate.number === number);
+}
+
+export function getAllCertificates(): Certificate[] {
+	return allCertificates.toSorted((a, b) => a.number.localeCompare(b.number));
+}
+
+export function getCertificatePage(): CertificatePage {
+	return certificatePage;
+}
+
+/** Where a certificate's PDF is served from: `public/certificates/<number>.pdf`. */
+export function certificatePdfPath(number: string): string {
+	return `/certificates/${number}.pdf`;
 }

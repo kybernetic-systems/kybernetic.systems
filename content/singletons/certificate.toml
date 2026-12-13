@@ -1,0 +1,18 @@
+# The words around every certificate page, at /certificates/<number>. Each certificate's own details
+# are in content/certificates/<number>.yaml.
+
+eyebrow = "Certificate"
+
+# `{recipient}` and `{date}` are filled in from the certificate.
+originalNotice = """
+This is a copy. The original, signed by the Director and stamped with the company seal, was \
+given to {recipient} in person on {date}."""
+
+frameTitle = "The certificate"
+openLabel = "Open the PDF"
+
+[labels]
+number = "Certificate No."
+recipient = "Awarded to"
+award = "For"
+awardedAt = "Awarded on"

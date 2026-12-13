@@ -1,7 +1,13 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
+
 import { describe, expect, it } from "vite-plus/test";
 
 import {
+	certificatePdfPath,
+	getAllCertificates,
 	getCareersPage,
+	getCertificate,
 	getHomePage,
 	getLegal,
 	getPerson,
@@ -129,5 +135,24 @@ describe("pages", () => {
 			getRole("internship"),
 		]);
 		expect(copy).not.toContain("{site.");
+	});
+});
+
+describe("certificates", () => {
+	const publicDirectory = path.resolve(import.meta.dirname, "../../public");
+
+	it("has a PDF for every certificate, where its page looks for it", () => {
+		const missing = getAllCertificates()
+			.map((certificate) => certificatePdfPath(certificate.number))
+			.filter((pdf) => !existsSync(path.join(publicDirectory, pdf)));
+		expect(missing).toEqual([]);
+	});
+
+	it("finds a certificate by the number printed on it", () => {
+		expect(getCertificate("KS-2026-001")?.recipient).toBe("Aarya Jain");
+	});
+
+	it("finds nothing for a number we never issued", () => {
+		expect(getCertificate("KS-2026-999")).toBeUndefined();
 	});
 });

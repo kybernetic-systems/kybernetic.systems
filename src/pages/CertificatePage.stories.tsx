@@ -1,0 +1,52 @@
+import { expect } from "storybook/test";
+
+import { certificate, certificatePage } from "#/content/fixtures";
+import { expectWellFormedPage } from "#/stories/page-checks";
+import { PageFrame } from "#/stories/PageFrame";
+import preview from "#storybook/preview";
+
+import { CertificatePage } from "./CertificatePage";
+
+const meta = preview.meta({
+	title: "Pages/Certificate",
+	component: CertificatePage,
+	parameters: {
+		layout: "fullscreen",
+		tanstack: {
+			router: {
+				route: { path: "/certificates/$number" },
+				params: { number: certificate.number },
+			},
+		},
+	},
+	args: { certificate, page: certificatePage },
+	// The shell renders inside the story so its links are inside the Storybook router.
+	render: (args) => (
+		<PageFrame>
+			<CertificatePage {...args} />
+		</PageFrame>
+	),
+});
+
+export const Default = meta.story({
+	play: async ({ canvas, canvasElement }) => {
+		await expectWellFormedPage(canvasElement);
+		// The date is its own `<time>` element, so the sentence is read from the whole paragraph.
+		const notice = canvas.getByText(/^This is a copy\./u);
+		await expect(notice).toBeVisible();
+		await expect(notice).toHaveTextContent(
+			"This is a copy. The original, signed by the Director and stamped with the company seal, was given to Aarya Jain in person on 12 December 2026.",
+		);
+		await expect(canvas.getAllByText("12 December 2026").length).toBeGreaterThan(0);
+		await expect(canvas.getByRole("link", { name: /Open the PDF/u })).toHaveAttribute(
+			"href",
+			"/certificates/KS-2026-001.pdf",
+		);
+		await expect(canvas.getByTitle("The certificate, KS-2026-001")).toHaveAttribute(
+			"src",
+			"/certificates/KS-2026-001.pdf#navpanes=0&view=FitH",
+		);
+	},
+});
+
+export const Mobile = meta.story({ globals: { viewport: { value: "mobile" } } });

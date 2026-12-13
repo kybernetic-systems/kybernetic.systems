@@ -116,7 +116,7 @@ export function productManifest(manifest: string, label: string): string {
  * added later is committed to HTTPS before it is ready.
  */
 export function headersFile(entries: string[]): string {
-	const csp = [
+	const directives = [
 		"default-src 'self'",
 		"script-src 'self' 'unsafe-inline'",
 		"style-src 'self' 'unsafe-inline'",
@@ -128,7 +128,14 @@ export function headersFile(entries: string[]): string {
 		"form-action 'none'",
 		"frame-ancestors 'none'",
 		"object-src 'none'",
-	].join("; ");
+	];
+	const csp = directives.join("; ");
+	// The same policy for a document this site shows in its own frames.
+	const frameableCsp = directives
+		.map((directive) =>
+			directive.startsWith("frame-ancestors") ? "frame-ancestors 'self'" : directive,
+		)
+		.join("; ");
 
 	const blocks = [
 		[
@@ -156,6 +163,31 @@ export function headersFile(entries: string[]): string {
 			[
 				"# Stable names, replaced in place by a build.",
 				...stable.flatMap((file) => [file, `  Cache-Control: ${STABLE}`]),
+			].join("\n"),
+		);
+	}
+
+	// A certificate page shows its PDF in a frame, which the site-wide `DENY` and
+	// `frame-ancestors 'none'` forbid. A second rule cannot loosen them, because Cloudflare joins a
+	// header set twice and the browser then enforces the stricter value, so each PDF detaches the
+	// site-wide pair and sets its own. The detach only works below the rule it undoes. The PDFs name
+	// the people they were awarded to, so they are kept out of search like the pages that show them.
+	const framed = entries
+		.filter((entry) => entry.endsWith(".pdf") && !entry.startsWith("assets/"))
+		.map((entry) => `/${entry}`)
+		.toSorted((a, b) => a.localeCompare(b));
+	if (framed.length > 0) {
+		blocks.push(
+			[
+				"# Documents this site shows in its own pages.",
+				...framed.flatMap((file) => [
+					file,
+					"  ! X-Frame-Options",
+					"  ! Content-Security-Policy",
+					"  X-Frame-Options: SAMEORIGIN",
+					`  Content-Security-Policy: ${frameableCsp}`,
+					"  X-Robots-Tag: noindex",
+				]),
 			].join("\n"),
 		);
 	}

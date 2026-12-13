@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { formatDate, formatLongDate, formatRfc822 } from "./format-date";
+import { formatDate, formatDayFirstDate, formatLongDate, formatRfc822 } from "./format-date";
 
 describe("formatDate", () => {
 	it.each([
@@ -19,6 +19,13 @@ describe("formatDate", () => {
 describe("formatLongDate", () => {
 	it("spells out the month", () => {
 		expect(formatLongDate("2026-07-27")).toBe("July 27, 2026");
+	});
+});
+
+describe("formatDayFirstDate", () => {
+	it("puts the day first, as printed on the certificates", () => {
+		expect(formatDayFirstDate("2026-12-12")).toBe("12 December 2026");
+		expect(formatDayFirstDate("2026-07-01")).toBe("1 July 2026");
 	});
 });
 

@@ -31,6 +31,18 @@ export function formatLongDate(isoDate: string): string {
 	return long.format(toDate(isoDate));
 }
 
+const dayFirst = new Intl.DateTimeFormat("en-IN", {
+	day: "numeric",
+	month: "long",
+	year: "numeric",
+	timeZone: "UTC",
+});
+
+/** "12 December 2026", the day-first order used in India and printed on our certificates. */
+export function formatDayFirstDate(isoDate: string): string {
+	return dayFirst.format(toDate(isoDate));
+}
+
 /** RFC 822 date for RSS. */
 export function formatRfc822(isoDate: string): string {
 	return toDate(isoDate).toUTCString();
