@@ -14,6 +14,7 @@ import { playwright } from "vite-plus/test/browser-playwright";
 
 import { contentCollections } from "./vite-plugins/content-collections";
 import { favicons } from "./vite-plugins/favicons";
+import { rolePages, sitemapUnlessNoindex } from "./vite-plugins/prerender";
 
 const dirname =
 	typeof __dirname !== "undefined" ? __dirname : path.dirname(fileURLToPath(import.meta.url));
@@ -50,11 +51,14 @@ export default defineConfig({
 				crawlLinks: true,
 				failOnError: true,
 				autoStaticPathsDiscovery: false,
+				onSuccess: sitemapUnlessNoindex,
 			},
 			sitemap: { enabled: true, host: "https://kybernetic.systems" },
 			pages: [
 				{ path: "/" },
 				{ path: "/blog/rss.xml", sitemap: { exclude: true } },
+				// Closed roles are linked from nowhere, but their pages stay up so old links still work.
+				...rolePages(path.join(dirname, "content/roles")),
 				// Served at mangrove.kybernetic.systems, so no link from this site points at it and
 				// it does not belong in this host's sitemap.
 				{ path: "/mangrove", sitemap: { exclude: true } },
