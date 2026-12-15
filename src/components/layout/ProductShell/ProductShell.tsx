@@ -34,7 +34,7 @@ export function ProductShell({ name, home, company, year, children }: ProductShe
 						current="none"
 						className="flex items-center gap-3.5 py-2"
 					>
-						<Logo decorative className="size-8 lg:size-[34px]" />
+						<Logo decorative className="size-8" />
 						<span className="font-mono text-mono-sm tracking-label text-fg uppercase">{name}</span>
 					</Link>
 					<Link href="/" variant="nav" className="font-serif text-body-lg">

@@ -13,7 +13,7 @@ export function SiteHeader({ nav }: SiteHeaderProps) {
 		<header className="sticky top-0 z-50 border-b border-rule bg-frosted">
 			<Container className="flex h-header items-center justify-between gap-8">
 				<Link href="/" variant="plain" current="none" className="flex items-center gap-3.5 py-2">
-					<Logo decorative className="size-8 lg:size-[34px]" />
+					<Logo decorative className="size-8" />
 					<Wordmark />
 				</Link>
 				<nav aria-label="Primary" className="hidden md:block">
