@@ -97,7 +97,7 @@ describe("generateFavicons", () => {
 					purpose: "maskable",
 				},
 			],
-			theme_color: "#a37e44",
+			theme_color: "#0a1a3a",
 			background_color: "#0a1a3a",
 			display: "standalone",
 		});

@@ -82,7 +82,6 @@ export async function generateFavicons(sources: FaviconSources): Promise<Map<str
 	]);
 	const site = siteSchema.parse(parse(siteToml));
 	const navy = themeColor(themeCss, "navy");
-	const brass = themeColor(themeCss, "brass");
 
 	const defaults = initFaviconIconSettings();
 	const settings: FaviconSettings = {
@@ -100,7 +99,7 @@ export async function generateFavicons(sources: FaviconSources): Promise<Map<str
 				name: site.shortName,
 				shortName: site.shortName,
 				backgroundColor: navy,
-				themeColor: brass,
+				themeColor: navy,
 			},
 		},
 	};
